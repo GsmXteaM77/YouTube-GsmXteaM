@@ -2,7 +2,7 @@
 set -euo pipefail
 # Build YouTube GsmXteaM: modul arm64, modul universal, APK non-root
 # Patch: RAMiK4/rlx-patches (Morphe) via Morphe CLI
-YT_VER="${YT_VER:-21.50.522}"
+YT_VER="${YT_VER:-21.49.128}"
 OUT=out; mkdir -p "$OUT" work; cd work
 # Morphe CLI + RLX patches terbaru
 CLI_URL=$(curl -s https://api.github.com/repos/MorpheApp/morphe-desktop/releases | grep browser_download_url | grep '\-all\.jar' | head -1 | cut -d'"' -f4)
