@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Build YouTube anddea oleh GsmXteaM: modul arm64, modul universal, APK non-root
+# Build YouTube oleh GsmXteaM: modul arm64, modul universal, APK non-root
 YT_VER="${YT_VER:-21.45.90}"
 OUT=out; mkdir -p "$OUT" work; cd work
-# unduh reseam + bundle anddea terbaru
+# unduh reseam + bundle patch terbaru
 RESEAM_URL=$(curl -s https://api.github.com/repos/Reseam/reseam/releases/latest | grep browser_download_url | grep linux-x64 | cut -d'"' -f4)
 curl -sL "$RESEAM_URL" -o reseam && chmod +x reseam
 BUNDLE_URL=$(curl -s https://api.github.com/repos/anddea/revanced-patches/releases | grep browser_download_url | grep 'rvx-patches.reseam' | head -1 | cut -d'"' -f4)
@@ -26,7 +26,7 @@ pack() { # $1 apk $2 arch $3 zip
   rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
   cp "$1" pkg/base.apk && cp stock.apk pkg/stock/base.apk
   printf 'PKG_NAME=com.google.android.youtube\nPKG_VER=%s\nMODULE_ARCH=%s\n' "$YT_VER" "$2" > pkg/config
-  printf 'id=youtube-gsmxteam\nname=YouTube GsmXteaM\nversion=%s (anddea) %s\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube anddea module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update.json\n' "$YT_VER" "$2" "$(date +%Y%m%d)" > pkg/module.prop
+  printf 'id=youtube-gsmxteam\nname=YouTube GsmXteaM\nversion=%s %s\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update.json\n' "$YT_VER" "$2" "$(date +%Y%m%d)" > pkg/module.prop
   (cd pkg && zip -9 -FSqr "../../$OUT/$3" .)
 }
 pack yt-arm64.apk arm64 "YouTube-GsmXteaM-${YT_VER}-module-arm64.zip"
