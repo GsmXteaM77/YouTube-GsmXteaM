@@ -23,5 +23,5 @@ jobs:
           name: YouTube GsmXteaM v21.45.90
           files: out/*
           body: |
-            Modul arm64, modul universal, dan APK non-root YouTube anddea oleh GsmXteaM.
+            Modul arm64, modul universal, dan APK non-root YouTube oleh GsmXteaM.
             Detail: [CHANGELOG.md](https://github.com/GsmXteaM77/YouTube-GsmXteaM/blob/main/CHANGELOG.md#v21.45.90)
