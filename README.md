@@ -19,4 +19,4 @@ Build modul KernelSU/Magisk dan APK non-root YouTube oleh **GsmXteaM**.
 
 GitHub Actions membangun otomatis dan menerbitkan hasilnya di [Releases](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases).
 
-Lihat [CHANGELOG.md](CHANGELOG.md#v21.50.522).
+Lihat [CHANGELOG.md](CHANGELOG.md#v21.49.128).
