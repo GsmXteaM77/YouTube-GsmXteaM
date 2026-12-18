@@ -38,5 +38,6 @@ Theme colors can be changed at any time: *RLX settings → General*.
 | Jav1x, MarcaD, [Sasha](https://github.com/sashade8-ship-it/morphe-patches-yavot) | Voice-over translation patches |
 | [Lavin](https://github.com/lavinhoque33) | Save to device downloader |
 | GsmXteaM | Builds |
+| [MicroG RE](https://github.com/MorpheApp/MicroG-RE/releases/latest) | GmsCore for non-root login (also included in releases as `MicroG-RE.apk`) |
 
 This project is not affiliated with Google, YouTube or Morphe.
