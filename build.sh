@@ -35,6 +35,7 @@ pack yt-universal.apk "" "YouTube-GsmXteaM-${YT_VER}-module-universal.zip"
 
 # YouTube Music: modul root + APK non-root, stock dari archive.org
 curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music/com.google.android.apps.youtube.music-${YTM_VER}-arm64-v8a.apk" -o music-stock.apk
+curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music/com.google.android.apps.youtube.music-${YTM_VER}-arm-v7a.apk" -o music-stock-arm.apk
 if [ -s music-stock.apk ] && unzip -tq music-stock.apk >/dev/null 2>&1; then
   java -jar cli.jar patch music-stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 --mount -o music-mount.apk
   java -jar cli.jar patch music-stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 -o "../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-nonroot.apk"
@@ -43,6 +44,18 @@ if [ -s music-stock.apk ] && unzip -tq music-stock.apk >/dev/null 2>&1; then
   printf 'PKG_NAME=com.google.android.apps.youtube.music\nPKG_VER=%s\nMODULE_ARCH=arm64\n' "$YTM_VER" > pkg/config
   printf 'id=youtube-music-gsmxteam\nname=YouTube Music GsmXteaM\nversion=%s arm64\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube Music module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update-music.json\n' "$YTM_VER" "$(date +%Y%m%d)" > pkg/module.prop
   (cd pkg && zip -9 -FSqr "../../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-module-arm64.zip" .)
+
+  # Music universal: gabung library arm ke hasil patch arm64
+  if [ -s music-stock-arm.apk ] && unzip -tq music-stock-arm.apk >/dev/null 2>&1; then
+    rm -rf musiclib && mkdir musiclib && (cd musiclib && unzip -q ../music-stock-arm.apk 'lib/*' || true)
+    cp music-mount.apk music-universal.apk
+    (cd musiclib && zip -qr ../music-universal.apk lib) || true
+    rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
+    cp music-universal.apk pkg/base.apk && cp music-stock.apk pkg/stock/base.apk
+    printf 'PKG_NAME=com.google.android.apps.youtube.music\nPKG_VER=%s\nMODULE_ARCH=\n' "$YTM_VER" > pkg/config
+    printf 'id=youtube-music-gsmxteam\nname=YouTube Music GsmXteaM\nversion=%s universal\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube Music module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update-music.json\n' "$YTM_VER" "$(date +%Y%m%d)" > pkg/module.prop
+    (cd pkg && zip -9 -FSqr "../../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-module-universal.zip" .)
+  fi
 else
   echo "stock Music $YTM_VER tidak terunduh, dilewati"
 fi
