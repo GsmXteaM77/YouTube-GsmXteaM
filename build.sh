@@ -14,12 +14,12 @@ curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.youtube/
 if [ ! -s stock.apk ] || ! unzip -tq stock.apk >/dev/null 2>&1; then
   echo "stock $YT_VER tidak terunduh"; exit 1
 fi
-patch() { java -jar cli.jar patch --patches patches.mpp --keystore ks.keystore --keystore-password 123456789 --keystore-entry-alias gsmxteam --keystore-entry-password 123456789 "$@" stock.apk; }
-patch --mount --output yt-universal.apk
+patch() { java -jar cli.jar patch stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 "$@"; }
+patch --mount -o yt-universal.apk
 cp yt-universal.apk yt-arm64.apk
 # arm64: buang library arsitektur lain
 zip -dq yt-arm64.apk 'lib/armeabi-v7a/*' 'lib/x86/*' 'lib/x86_64/*' || true
-patch --output "../$OUT/YouTube-GsmXteaM-${YT_VER}-nonroot.apk"
+patch -o "../$OUT/YouTube-GsmXteaM-${YT_VER}-nonroot.apk"
 pack() {
   rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
   cp "$1" pkg/base.apk && cp stock.apk pkg/stock/base.apk
