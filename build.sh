@@ -11,8 +11,8 @@ PATCH_URL=$(curl -s https://api.github.com/repos/RAMiK4/rlx-patches/releases/lat
 curl -sL "$PATCH_URL" -o patches.mpp
 # stock YouTube versi target dari APKMirror
 curl -sL -A "Mozilla/5.0" "https://www.apkmirror.com/apk/google-inc/youtube/youtube-${YT_VER//./-}-release/youtube-${YT_VER//./-}-android-apk-download/" -o page.html || true
-DL=$(grep -o 'href="[^"]*download[^"]*"' page.html | head -1 | cut -d'"' -f2 || true)
-[ -n "${DL:-}" ] && curl -sL -A "Mozilla/5.0" "https://www.apkmirror.com$DL" -o stock.apk || true
+KEY=$(grep -o 'key=[a-f0-9]*' page.html | head -1 | cut -d= -f2 || true)
+[ -n "${KEY:-}" ] && curl -sL -A "Mozilla/5.0" -e "https://www.apkmirror.com/" "https://www.apkmirror.com/wp-content/themes/APKMirror/download.php?id=&key=$KEY" -o stock.apk || true
 if [ ! -s stock.apk ] || ! unzip -tq stock.apk >/dev/null 2>&1; then
   echo "stock $YT_VER tidak terunduh"; exit 1
 fi
