@@ -1,28 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# Build YouTube oleh GsmXteaM: modul arm64, modul universal, APK non-root
-YT_VER="${YT_VER:-21.45.90}"
+# Build YouTube GsmXteaM: modul arm64, modul universal, APK non-root
+# Patch: RAMiK4/rlx-patches (Morphe) via Morphe CLI
+YT_VER="${YT_VER:-21.50.522}"
 OUT=out; mkdir -p "$OUT" work; cd work
-# unduh reseam + bundle patch terbaru
-RESEAM_URL=$(curl -s https://api.github.com/repos/Reseam/reseam/releases/latest | grep browser_download_url | grep linux-x64 | cut -d'"' -f4)
-curl -sL "$RESEAM_URL" -o reseam && chmod +x reseam
-BUNDLE_URL=$(curl -s https://api.github.com/repos/anddea/revanced-patches/releases | grep browser_download_url | grep 'rvx-patches.reseam' | head -1 | cut -d'"' -f4)
-curl -sL "$BUNDLE_URL" -o rvx-patches.reseam
-TRUST=db2e5a51daef4effaae1e8bf487aa7483e56f706f2428f123174f0dea663241e
-# stock YouTube dari APKMirror (universal)
+# Morphe CLI + RLX patches terbaru
+CLI_URL=$(curl -s https://api.github.com/repos/MorpheApp/morphe-desktop/releases | grep browser_download_url | grep '\-all\.jar' | head -1 | cut -d'"' -f4)
+curl -sL "$CLI_URL" -o cli.jar
+PATCH_URL=$(curl -s https://api.github.com/repos/RAMiK4/rlx-patches/releases/latest | grep browser_download_url | grep -E '\.(mpp|jar)' | head -1 | cut -d'"' -f4)
+curl -sL "$PATCH_URL" -o patches.mpp
+# stock YouTube versi target dari APKMirror
 curl -sL -A "Mozilla/5.0" "https://www.apkmirror.com/apk/google-inc/youtube/youtube-${YT_VER//./-}-release/youtube-${YT_VER//./-}-android-apk-download/" -o page.html || true
-# fallback: pakai stock dari rilis builder peternmuller bila APKMirror gagal
-if [ ! -s stock.apk ]; then
-  ZIP_URL=$(curl -s https://raw.githubusercontent.com/peternmuller/revanced-morphe-builder/update/youtube-anddea-update.json | grep -o 'https://[^"]*\.zip' | head -1)
-  curl -sL "$ZIP_URL" -o mod.zip && unzip -o -q mod.zip 'stock/base.apk' && mv stock/base.apk stock.apk
+DL=$(grep -o 'href="[^"]*download[^"]*"' page.html | head -1 | cut -d'"' -f2 || true)
+[ -n "${DL:-}" ] && curl -sL -A "Mozilla/5.0" "https://www.apkmirror.com$DL" -o stock.apk || true
+if [ ! -s stock.apk ] || ! unzip -tq stock.apk >/dev/null 2>&1; then
+  echo "stock $YT_VER tidak terunduh"; exit 1
 fi
-# keystore
-[ -f ks.p12 ] || keytool -genkeypair -keystore ks.p12 -storetype PKCS12 -storepass 123456789 -keypass 123456789 -alias gsmxteam -keyalg EC -groupname secp256r1 -dname "CN=GsmXteaM" -validity 10000
-patch() { ./reseam patch stock.apk --bundle rvx-patches.reseam --trust "$TRUST" --keystore ks.p12 --keystore-password 123456789 --disable 'Custom Shorts action buttons' --enable 'Theme' --option 'Theme.darkThemeColor=@android:color/black' "$@"; }
-patch --mount --abi arm64-v8a --output yt-arm64.apk
+patch() { java -jar cli.jar patch --patches patches.mpp --keystore ks.keystore --keystore-password 123456789 --keystore-entry-alias gsmxteam --keystore-entry-password 123456789 "$@" stock.apk; }
 patch --mount --output yt-universal.apk
+cp yt-universal.apk yt-arm64.apk
+# arm64: buang library arsitektur lain
+zip -dq yt-arm64.apk 'lib/armeabi-v7a/*' 'lib/x86/*' 'lib/x86_64/*' || true
 patch --output "../$OUT/YouTube-GsmXteaM-${YT_VER}-nonroot.apk"
-pack() { # $1 apk $2 arch $3 zip
+pack() {
   rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
   cp "$1" pkg/base.apk && cp stock.apk pkg/stock/base.apk
   printf 'PKG_NAME=com.google.android.youtube\nPKG_VER=%s\nMODULE_ARCH=%s\n' "$YT_VER" "$2" > pkg/config
