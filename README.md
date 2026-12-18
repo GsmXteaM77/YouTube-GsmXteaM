@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="images/icon.png" width="112" alt="YouTube RLX icon">
+<img src="https://raw.githubusercontent.com/RAMiK4/yt-morphe/main/images/icon.png" width="112" alt="YouTube RLX icon">
 
 # YT Morphe
 
