@@ -27,9 +27,10 @@ The changes of each version are listed in the [CHANGELOG](https://github.com/Gsm
 | **Module arm64** (`YouTube-GsmXteaM-…-module-arm64.zip`) | KernelSU/Magisk module for arm64 devices |
 | **Module universal** (`YouTube-GsmXteaM-…-module-universal.zip`) | KernelSU/Magisk module for all architectures |
 | **APK non-root** (`YouTube-GsmXteaM-…-nonroot.apk`) | Standalone APK, no root needed |
-| **YouTube Music module arm64** (`YouTube-Music-GsmXteaM-…-module-arm64.zip`) | KernelSU/Magisk module for YouTube Music |
+| **YouTube Music module arm64** (`YouTube-Music-GsmXteaM-…-module-arm64.zip`) | KernelSU/Magisk module for YouTube Music on arm64 devices |
+| **YouTube Music module universal** (`YouTube-Music-GsmXteaM-…-module-universal.zip`) | KernelSU/Magisk module for YouTube Music on all architectures |
 | **YouTube Music APK non-root** (`YouTube-Music-GsmXteaM-…-nonroot.apk`) | Standalone YouTube Music APK, no root needed |
-| **MicroG RE** (`MicroG-RE.apk`) | [GmsCore](https://github.com/MorpheApp/MicroG-RE/releases/latest) for non-root login |
+| **MicroG RE** (6 variants: `microg-….apk`, `-noicon`, `-icon-arm64-v8a`, `-icon-armeabi-v7a`, `-noicon-arm64-v8a`, `-noicon-armeabi-v7a`) | [GmsCore](https://github.com/MorpheApp/MicroG-RE/releases/latest) for non-root login, included in releases exactly as published upstream |
 
 Theme colors can be changed at any time: *RLX settings → General*.
 
@@ -41,6 +42,6 @@ Theme colors can be changed at any time: *RLX settings → General*.
 | Jav1x, MarcaD, [Sasha](https://github.com/sashade8-ship-it/morphe-patches-yavot) | Voice-over translation patches |
 | [Lavin](https://github.com/lavinhoque33) | Save to device downloader |
 | GsmXteaM | Builds |
-| [MicroG RE](https://github.com/MorpheApp/MicroG-RE/releases/latest) | GmsCore for non-root login (also included in releases as `MicroG-RE.apk`) |
+| [MicroG RE](https://github.com/MorpheApp/MicroG-RE/releases/latest) | GmsCore for non-root login (all 6 upstream variants included in releases) |
 
 This project is not affiliated with Google, YouTube or Morphe.
