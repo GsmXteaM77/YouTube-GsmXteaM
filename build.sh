@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -euxo pipefail
 # Build YouTube GsmXteaM: modul arm64, modul universal, APK non-root
 # Patch: RAMiK4/rlx-patches (Morphe) via Morphe CLI
 YT_VER="${YT_VER:-21.50.522}"
