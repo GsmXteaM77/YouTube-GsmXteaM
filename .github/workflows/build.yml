@@ -1,0 +1,27 @@
+name: Build YouTube GsmXteaM
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build
+        run: bash build.sh
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v21.45.90
+          name: YouTube GsmXteaM v21.45.90
+          files: out/*
+          body: |
+            Modul arm64, modul universal, dan APK non-root YouTube anddea oleh GsmXteaM.
+            Detail: [CHANGELOG.md](https://github.com/GsmXteaM77/YouTube-GsmXteaM/blob/main/CHANGELOG.md#v21.45.90)
