@@ -1,12 +1,26 @@
+<div align="center">
+
 # YouTube GsmXteaM
 
-Build modul KernelSU/Magisk dan APK non-root YouTube oleh **GsmXteaM**.
+YouTube dibangun dengan patch Morphe: semua patch Morphe, sulih suara, pengunduh video dan audio bawaan, dan settingan siap pakai.
+
+</div>
+
+## Fitur
+
+- **Patch Morphe** — semua patch Morphe untuk YouTube dengan settingan, ikon, dan default siap pakai
+- **Sulih suara Google dan Yandex** — dengarkan video dalam bahasa Anda
+- **Pengunduh video, audio, thumbnail, dan subtitle** — unduh sebagai file dengan pemilih kualitas, tonton offline dengan subtitle dan SponsorBlock
+- **Settingan rekomendasi** — pengalaman seperti Premium sejak awal
+- **Cek update dalam aplikasi**
+
+Perubahan tiap versi ada di [rilis](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases) dan [CHANGELOG.md](CHANGELOG.md#v21.50.522).
 
 ## Varian
 
-- **Modul arm64** — khusus perangkat arm64, lebih ringan.
-- **Modul universal** — semua arsitektur.
-- **APK non-root** — tanpa root, butuh MicroG-RE untuk login.
+- **Modul arm64** — khusus perangkat arm64, lebih ringan
+- **Modul universal** — semua arsitektur
+- **APK non-root** — tanpa root, butuh MicroG-RE untuk login
 
 ## Cara pasang modul
 
@@ -18,5 +32,3 @@ Build modul KernelSU/Magisk dan APK non-root YouTube oleh **GsmXteaM**.
 ## Build
 
 GitHub Actions membangun otomatis dan menerbitkan hasilnya di [Releases](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases).
-
-Lihat [CHANGELOG.md](CHANGELOG.md#v21.50.522).
