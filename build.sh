@@ -60,6 +60,9 @@ else
   echo "stock Music $YTM_VER tidak terunduh, dilewati"
 fi
 # MicroG RE terbaru untuk non-root
-MG_URL=$(curl -s https://api.github.com/repos/MorpheApp/MicroG-RE/releases/latest | grep browser_download_url | grep -E 'microg-[0-9.]+\.apk' | head -1 | cut -d'"' -f4)
-[ -n "$MG_URL" ] && curl -sL "$MG_URL" -o "../$OUT/MicroG-RE.apk" || echo "MicroG RE tidak terunduh"
+# semua varian MicroG RE sama persis rilis aslinya
+MG_TAG=$(curl -sI https://github.com/MorpheApp/MicroG-RE/releases/latest | grep -i '^location:' | grep -oE '[^/[:space:]]+$' | tr -d '\r')
+for f in "microg-${MG_TAG}.apk" "microg-${MG_TAG}-noicon.apk" "microg-${MG_TAG}-icon-arm64-v8a.apk" "microg-${MG_TAG}-icon-armeabi-v7a.apk" "microg-${MG_TAG}-noicon-arm64-v8a.apk" "microg-${MG_TAG}-noicon-armeabi-v7a.apk"; do
+  curl -sL "https://github.com/MorpheApp/MicroG-RE/releases/download/${MG_TAG}/$f" -o "../$OUT/$f" || echo "MicroG $f tidak terunduh"
+done
 ls -lh "../$OUT"
