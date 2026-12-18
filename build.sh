@@ -47,9 +47,9 @@ if [ -s music-stock.apk ] && unzip -tq music-stock.apk >/dev/null 2>&1; then
 
   # Music universal: gabung library arm ke hasil patch arm64
   if [ -s music-stock-arm.apk ] && unzip -tq music-stock-arm.apk >/dev/null 2>&1; then
-    rm -rf musiclib && mkdir musiclib && (cd musiclib && unzip -q ../music-stock-arm.apk 'lib/*' || true)
+    rm -rf musiclib && mkdir musiclib && (cd musiclib && unzip -qo ../music-stock-arm.apk 'lib/*' || true)
     cp music-mount.apk music-universal.apk
-    (cd musiclib && zip -qr ../music-universal.apk lib) || true
+    if [ -d musiclib/lib ]; then (cd musiclib && zip -qr ../music-universal.apk lib) || true; fi
     rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
     cp music-universal.apk pkg/base.apk && cp music-stock.apk pkg/stock/base.apk
     printf 'PKG_NAME=com.google.android.apps.youtube.music\nPKG_VER=%s\nMODULE_ARCH=\n' "$YTM_VER" > pkg/config
