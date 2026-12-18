@@ -12,7 +12,7 @@ PATCH_URL=$(curl -s https://api.github.com/repos/RAMiK4/rlx-patches/releases/lat
 curl -sL "$PATCH_URL" -o patches.mpp
 # stock YouTube versi target
 curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.youtube/com.google.android.youtube-${YT_VER}-all.apk" -o stock.apk
-unzip -tq stock.apk >/dev/null 2>&1 || curl -sL -A "Mozilla/5.0" -e "https://tcl.tk/" "https://dl.tclhost.com/apk/youtube/Youtube_21.50.522-SECONDARY_1797046949_TCL.TK.apk" -o stock.apk
+unzip -tq stock.apk >/dev/null 2>&1 || curl -sL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36" -e "https://www.apkmirror.com/apk/google-inc/youtube/youtube-21-50-522-release/youtube-21-50-522-3-android-apk-download/" "https://www.apkmirror.com/wp-content/themes/APKMirror/download.php?id=17983251&key=1ff2ea867d90a5c79ad518327a44597490a155c6&forcebaseapk=true" -o stock.apk
 if [ ! -s stock.apk ] || ! unzip -tq stock.apk >/dev/null 2>&1; then
   echo "stock $YT_VER tidak terunduh"; exit 1
 fi
