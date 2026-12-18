@@ -199,5 +199,5 @@ rm -rf "${MODPATH:?}/bin" "$MODPATH/stock/"
 cp -f "$MODPATH/module.prop" "$MODPATH/module.prop.orig"
 
 ui_print "* Done. No need to reboot."
-ui_print "  by peternmuller (github.com/peternmuller)"
+ui_print "  by GsmXteaM (github.com/GsmXteaM77)"
 ui_print " "
