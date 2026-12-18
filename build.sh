@@ -17,7 +17,7 @@ if [ ! -s stock.apk ] || ! unzip -tq stock.apk >/dev/null 2>&1; then
   echo "stock $YT_VER tidak terunduh"; exit 1
 fi
 [ -f ks.keystore ] || keytool -genkeypair -keystore ks.keystore -storepass 123456789 -keypass 123456789 -alias gsmxteam -keyalg RSA -keysize 2048 -dname "CN=GsmXteaM" -validity 10000
-patch() { java -jar cli.jar patch stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 "$@"; }
+patch() { java -jar cli.jar patch stock.apk -p patches.mpp --force --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 "$@"; }
 patch --mount -o yt-universal.apk
 cp yt-universal.apk yt-arm64.apk
 # arm64: buang library arsitektur lain
