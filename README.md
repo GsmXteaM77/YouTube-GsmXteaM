@@ -27,6 +27,9 @@ The changes of each version are listed in the [CHANGELOG](https://github.com/Gsm
 | **Module arm64** (`YouTube-GsmXteaM-…-module-arm64.zip`) | KernelSU/Magisk module for arm64 devices |
 | **Module universal** (`YouTube-GsmXteaM-…-module-universal.zip`) | KernelSU/Magisk module for all architectures |
 | **APK non-root** (`YouTube-GsmXteaM-…-nonroot.apk`) | Standalone APK, no root needed |
+| **YouTube Music module arm64** (`YouTube-Music-GsmXteaM-…-module-arm64.zip`) | KernelSU/Magisk module for YouTube Music |
+| **YouTube Music APK non-root** (`YouTube-Music-GsmXteaM-…-nonroot.apk`) | Standalone YouTube Music APK, no root needed |
+| **MicroG RE** (`MicroG-RE.apk`) | [GmsCore](https://github.com/MorpheApp/MicroG-RE/releases/latest) for non-root login |
 
 Theme colors can be changed at any time: *RLX settings → General*.
 
