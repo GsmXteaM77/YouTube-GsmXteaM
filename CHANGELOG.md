@@ -3,7 +3,7 @@
 <a id="v21.50.522"></a>
 ## [v21.50.522](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/tag/v21.50.522)
 
-Mengikuti perubahan upstream RAMiK4/yt-morphe v21.50.522:
+Perubahan versi ini:
 
 - Copy video link di menu player Shorts
 - Hide player overlay buttons dengan latar
