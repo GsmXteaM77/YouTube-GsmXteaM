@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euxo pipefail
+set -euo pipefail
 # Build YouTube GsmXteaM: modul arm64, modul universal, APK non-root
 # Patch: RAMiK4/rlx-patches (Morphe) via Morphe CLI
 YT_VER="${YT_VER:-21.50.522}"
@@ -61,7 +61,8 @@ else
 fi
 # MicroG RE terbaru untuk non-root
 # semua varian MicroG RE sama persis rilis aslinya
-MG_TAG=$(curl -sI https://github.com/MorpheApp/MicroG-RE/releases/latest | grep -i '^location:' | grep -oE '[^/[:space:]]+$' | tr -d '\r')
+MG_TAG=$(curl -sI https://github.com/MorpheApp/MicroG-RE/releases/latest | grep -i '^location:' | grep -oE '[^/[:space:]]+$' | tr -d '\r' || true)
+[ -n "$MG_TAG" ] || MG_TAG=7.6.2
 for f in "microg-${MG_TAG}.apk" "microg-${MG_TAG}-noicon.apk" "microg-${MG_TAG}-icon-arm64-v8a.apk" "microg-${MG_TAG}-icon-armeabi-v7a.apk" "microg-${MG_TAG}-noicon-arm64-v8a.apk" "microg-${MG_TAG}-noicon-armeabi-v7a.apk"; do
   curl -sL "https://github.com/MorpheApp/MicroG-RE/releases/download/${MG_TAG}/$f" -o "../$OUT/$f" || echo "MicroG $f tidak terunduh"
 done
