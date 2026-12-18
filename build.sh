@@ -3,6 +3,7 @@ set -euo pipefail
 # Build YouTube GsmXteaM: modul arm64, modul universal, APK non-root
 # Patch: RAMiK4/rlx-patches (Morphe) via Morphe CLI
 YT_VER="${YT_VER:-21.50.522}"
+YTM_VER="${YTM_VER:-9.35.54}"
 OUT=out; mkdir -p "$OUT" work; cd work
 # Morphe CLI + RLX patches terbaru
 CLI_URL=$(curl -s https://api.github.com/repos/MorpheApp/morphe-desktop/releases | grep browser_download_url | grep '\-all\.jar' | head -1 | cut -d'"' -f4)
@@ -31,4 +32,21 @@ pack() {
 }
 pack yt-arm64.apk arm64 "YouTube-GsmXteaM-${YT_VER}-module-arm64.zip"
 pack yt-universal.apk "" "YouTube-GsmXteaM-${YT_VER}-module-universal.zip"
+
+# YouTube Music: modul root + APK non-root, stock dari archive.org
+curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music/com.google.android.apps.youtube.music-${YTM_VER}-arm64-v8a.apk" -o music-stock.apk
+if [ -s music-stock.apk ] && unzip -tq music-stock.apk >/dev/null 2>&1; then
+  java -jar cli.jar patch music-stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 --mount -o music-mount.apk
+  java -jar cli.jar patch music-stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 -o "../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-nonroot.apk"
+  rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
+  cp music-mount.apk pkg/base.apk && cp music-stock.apk pkg/stock/base.apk
+  printf 'PKG_NAME=com.google.android.apps.youtube.music\nPKG_VER=%s\nMODULE_ARCH=arm64\n' "$YTM_VER" > pkg/config
+  printf 'id=youtube-music-gsmxteam\nname=YouTube Music GsmXteaM\nversion=%s arm64\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube Music module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update-music.json\n' "$YTM_VER" "$(date +%Y%m%d)" > pkg/module.prop
+  (cd pkg && zip -9 -FSqr "../../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-module-arm64.zip" .)
+else
+  echo "stock Music $YTM_VER tidak terunduh, dilewati"
+fi
+# MicroG RE terbaru untuk non-root
+MG_URL=$(curl -s https://api.github.com/repos/MorpheApp/MicroG-RE/releases/latest | grep browser_download_url | grep -E 'microg-[0-9.]+\.apk' | head -1 | cut -d'"' -f4)
+[ -n "$MG_URL" ] && curl -sL "$MG_URL" -o "../$OUT/MicroG-RE.apk" || echo "MicroG RE tidak terunduh"
 ls -lh "../$OUT"
