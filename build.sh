@@ -25,7 +25,7 @@ cp yt-universal.apk yt-arm64.apk
 # arm64: buang library arsitektur lain
 zip -dq yt-arm64.apk 'lib/armeabi-v7a/*' 'lib/x86/*' 'lib/x86_64/*' || true
 # Non-root: pakai build RAMiK4/yt-morphe langsung (Amoled + Original_BBK)
-RAMIK_URLS=$(curl -s https://api.github.com/repos/RAMiK4/yt-morphe/releases/latest | grep browser_download_url | grep -E 'Amoled|Original_BBK' | cut -d'"' -f4 || true)
+RAMIK_URLS=$(curl -s https://api.github.com/repos/RAMiK4/yt-morphe/releases/latest | grep -oE 'https://cdn\.ramikmods\.workers\.dev/apk/[^" )]+(Amoled|Original_BBK)\.apk' | sort -u || true)
 for u in $RAMIK_URLS; do curl -sL "$u" -o "../$OUT/$(basename "$u")" || echo "non-root RAMiK4 $u tidak terunduh"; done
 pack() {
   rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
