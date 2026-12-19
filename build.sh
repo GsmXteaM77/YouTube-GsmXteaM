@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -euxo pipefail
 # Build YouTube GsmXteaM: modul arm64, modul universal, APK non-root
 # Patch: RAMiK4/rlx-patches (Morphe) via Morphe CLI
 YT_VER="${YT_VER:-21.35.448}"
 YTM_VER="${YTM_VER:-9.50.51}"
 OUT=out; mkdir -p "$OUT" work; cd work
 # Morphe CLI + RLX patches terbaru
-CLI_URL=$(curl -s https://api.github.com/repos/MorpheApp/morphe-desktop/releases | grep browser_download_url | grep '\-all\.jar' | head -1 | cut -d'"' -f4)
+CLI_URL=$(curl -s https://api.github.com/repos/MorpheApp/morphe-desktop/releases | grep browser_download_url | grep '\-all\.jar' | head -1 | cut -d'"' -f4 || true)
+[ -n "$CLI_URL" ] || CLI_URL="https://github.com/MorpheApp/morphe-desktop/releases/download/v2.7.0/morphe-desktop-2.7.0-all.jar"
 curl -sL "$CLI_URL" -o cli.jar
-PATCH_URL=$(curl -s https://api.github.com/repos/RAMiK4/rlx-patches/releases/latest | grep browser_download_url | grep -E '\.(mpp|jar)' | head -1 | cut -d'"' -f4)
+PATCH_URL=$(curl -s https://api.github.com/repos/RAMiK4/rlx-patches/releases/latest | grep browser_download_url | grep -E '\.(mpp|jar)' | head -1 | cut -d'"' -f4 || true)
+[ -n "$PATCH_URL" ] || PATCH_URL="https://github.com/RAMiK4/rlx-patches/releases/download/v2.7.6/rlx-patches-2.7.6.mpp"
 curl -sL "$PATCH_URL" -o patches.mpp
 # stock YouTube versi target
 curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.youtube/com.google.android.youtube-${YT_VER}-all.apk" -o stock.apk
