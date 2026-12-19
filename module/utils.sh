@@ -45,10 +45,7 @@ get_mounts() {
 }
 
 mount_rv() {
-	if [ ! -d "${1}/lib" ]; then
-		ch_desc_err "Your installation got broken. Dont report this, consider using rvmm-zygisk-mount."
-		return 1
-	fi
+	mkdir -p "${1}/lib/arm64" 2>/dev/null
 	VERSION=$(get_app_version)
 	if [ "$VERSION" != "$PKG_VER" ] && [ "$VERSION" ]; then
 		ch_desc_err "Version mismatch (installed:$VERSION, module:$PKG_VER)"

@@ -195,7 +195,7 @@ if [ "$KSU" ]; then
 	fi
 fi
 
-rm -rf "${MODPATH:?}/bin" "$MODPATH/stock/"
+rm -rf "${MODPATH:?}/bin"
 cp -f "$MODPATH/module.prop" "$MODPATH/module.prop.orig"
 
 ui_print "* Done. No need to reboot."

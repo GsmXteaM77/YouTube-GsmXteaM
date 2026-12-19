@@ -2,7 +2,7 @@
 set -euo pipefail
 # Build YouTube GsmXteaM: modul arm64, modul universal, APK non-root
 # Patch: RAMiK4/rlx-patches (Morphe) via Morphe CLI
-YT_VER="${YT_VER:-21.50.522}"
+YT_VER="${YT_VER:-21.35.448}"
 YTM_VER="${YTM_VER:-9.50.51}"
 OUT=out; mkdir -p "$OUT" work; cd work
 # Morphe CLI + RLX patches terbaru
@@ -17,8 +17,8 @@ if [ ! -s stock.apk ] || ! unzip -tq stock.apk >/dev/null 2>&1; then
   echo "stock $YT_VER tidak terunduh"; exit 1
 fi
 [ -f ks.keystore ] || keytool -genkeypair -keystore ks.keystore -storepass 123456789 -keypass 123456789 -alias gsmxteam -keyalg RSA -keysize 2048 -dname "CN=GsmXteaM" -validity 10000
-patch() { java -jar cli.jar patch stock.apk -p patches.mpp --force --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 "$@"; }
-patch --mount -o yt-universal.apk
+patch() { java -jar cli.jar patch stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 "$@"; }
+patch -d "GmsCore support" --mount -o yt-universal.apk
 cp yt-universal.apk yt-arm64.apk
 # arm64: buang library arsitektur lain
 zip -dq yt-arm64.apk 'lib/armeabi-v7a/*' 'lib/x86/*' 'lib/x86_64/*' || true
@@ -27,7 +27,7 @@ pack() {
   rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
   cp "$1" pkg/base.apk && cp stock.apk pkg/stock/base.apk
   printf 'PKG_NAME=com.google.android.youtube\nPKG_VER=%s\nMODULE_ARCH=%s\n' "$YT_VER" "$2" > pkg/config
-  printf 'id=youtube-gsmxteam\nname=YouTube GsmXteaM\nversion=%s %s\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update.json\n' "$YT_VER" "$2" "$(date +%Y%m%d)" > pkg/module.prop
+  printf 'id=youtube-gsmxteam\nname=YouTube GsmXteaM\nversion=%s\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update.json\n' "$YT_VER" "$(date +%Y%m%d)" > pkg/module.prop
   (cd pkg && zip -9 -FSqr "../../$OUT/$3" .)
 }
 pack yt-arm64.apk arm64 "YouTube-GsmXteaM-${YT_VER}-module-arm64.zip"
@@ -42,7 +42,7 @@ if [ -s music-stock.apk ] && unzip -tq music-stock.apk >/dev/null 2>&1; then
   rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
   cp music-mount.apk pkg/base.apk && cp music-stock.apk pkg/stock/base.apk
   printf 'PKG_NAME=com.google.android.apps.youtube.music\nPKG_VER=%s\nMODULE_ARCH=arm64\n' "$YTM_VER" > pkg/config
-  printf 'id=youtube-music-gsmxteam\nname=YouTube Music GsmXteaM\nversion=%s arm64\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube Music module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update-music.json\n' "$YTM_VER" "$(date +%Y%m%d)" > pkg/module.prop
+  printf 'id=youtube-music-gsmxteam\nname=YouTube Music GsmXteaM\nversion=%s\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube Music module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update-music.json\n' "$YTM_VER" "$(date +%Y%m%d)" > pkg/module.prop
   (cd pkg && zip -9 -FSqr "../../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-module-arm64.zip" .)
 
   # Music universal: gabung library arm ke hasil patch arm64
@@ -53,7 +53,7 @@ if [ -s music-stock.apk ] && unzip -tq music-stock.apk >/dev/null 2>&1; then
     rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
     cp music-universal.apk pkg/base.apk && cp music-stock.apk pkg/stock/base.apk
     printf 'PKG_NAME=com.google.android.apps.youtube.music\nPKG_VER=%s\nMODULE_ARCH=\n' "$YTM_VER" > pkg/config
-    printf 'id=youtube-music-gsmxteam\nname=YouTube Music GsmXteaM\nversion=%s universal\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube Music module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update-music.json\n' "$YTM_VER" "$(date +%Y%m%d)" > pkg/module.prop
+    printf 'id=youtube-music-gsmxteam\nname=YouTube Music GsmXteaM\nversion=%s\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube Music module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update-music.json\n' "$YTM_VER" "$(date +%Y%m%d)" > pkg/module.prop
     (cd pkg && zip -9 -FSqr "../../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-module-universal.zip" .)
   fi
 else
