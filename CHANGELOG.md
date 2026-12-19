@@ -1,5 +1,15 @@
 # Changelog
 
+<a id="v21.35.448"></a>
+## [v21.35.448](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/tag/v21.35.448)
+
+Perubahan versi ini:
+
+- Modul root YouTube 21.35.448, versi tertinggi yang didukung resmi patch RLX, lolos uji dua kali soft reboot
+- APK non-root diganti varian Amoled dan Original_BBK
+- YouTube Music 9.50.51 modul arm64/universal dan APK non-root
+- MicroG RE 6 varian sama persis rilis aslinya
+
 <a id="v21.50.522"></a>
 ## [v21.50.522](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/tag/v21.50.522)
 
