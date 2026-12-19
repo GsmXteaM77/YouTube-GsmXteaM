@@ -19,9 +19,9 @@ jobs:
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v21.50.522
-          name: YouTube GsmXteaM v21.50.522
+          tag_name: v21.35.448
+          name: YouTube GsmXteaM v21.35.448
           files: out/*
           body: |
             Modul arm64, modul universal, dan APK non-root YouTube oleh GsmXteaM.
-            Detail: [CHANGELOG.md](https://github.com/GsmXteaM77/YouTube-GsmXteaM/blob/main/CHANGELOG.md#v21.50.522)
+            Detail: [CHANGELOG.md](https://github.com/GsmXteaM77/YouTube-GsmXteaM/blob/main/CHANGELOG.md#v21.35.448)
