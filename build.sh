@@ -14,13 +14,29 @@ PATCH_URL=$(curl -s https://api.github.com/repos/RAMiK4/rlx-patches/releases/lat
 curl -sL "$PATCH_URL" -o patches.mpp
 # stock YouTube versi target
 curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.youtube/com.google.android.youtube-${YT_VER}-all.apk" -o stock.apk
-unzip -tq stock.apk >/dev/null 2>&1 || curl -sL -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36" -e "https://www.apkmirror.com/apk/google-inc/youtube/youtube-21-50-522-release/youtube-21-50-522-3-android-apk-download/" "https://www.apkmirror.com/wp-content/themes/APKMirror/download.php?id=17983251&key=1ff2ea867d90a5c79ad518327a44597490a155c6&forcebaseapk=true" -o stock.apk
+unzip -tq stock.apk >/dev/null 2>&1 || { echo "GAGAL: stock YouTube tidak terunduh"; exit 1; }
 if [ ! -s stock.apk ] || ! unzip -tq stock.apk >/dev/null 2>&1; then
   echo "stock $YT_VER tidak terunduh"; exit 1
 fi
 [ -f ks.keystore ] || keytool -genkeypair -keystore ks.keystore -storepass 123456789 -keypass 123456789 -alias gsmxteam -keyalg RSA -keysize 2048 -dname "CN=GsmXteaM" -validity 10000
 patch() { java -jar cli.jar patch stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 "$@"; }
-patch -d "GmsCore support" --mount -o yt-universal.apk
+
+run_checked() {
+  local name="$1"; shift
+  local log; log=$(mktemp)
+  set +e
+  "$@" 2>&1 | tee "$log"
+  local rc=${PIPESTATUS[0]}
+  set -e
+  if [ "$rc" -ne 0 ]; then echo "GAGAL: $name exit $rc"; rm -f "$log"; exit "$rc"; fi
+  if grep -q "Applying 0 patches" "$log" || ! grep -qE "Applying [1-9][0-9]* patches" "$log"; then
+    echo "GAGAL: $name tidak menerapkan patch (Applying 0 patches), build dibatalkan sebelum rilis tertimpa"
+    rm -f "$log"; exit 1
+  fi
+  grep -E "Applying [0-9]+ patches" "$log" | tail -1
+  rm -f "$log"
+}
+run_checked "YouTube" patch -d "GmsCore support" --mount -o yt-universal.apk
 cp yt-universal.apk yt-arm64.apk
 # arm64: buang library arsitektur lain
 zip -dq yt-arm64.apk 'lib/armeabi-v7a/*' 'lib/x86/*' 'lib/x86_64/*' || true
@@ -41,8 +57,8 @@ pack yt-universal.apk "" "YouTube-GsmXteaM-${YT_VER}-module-universal.zip"
 curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music/com.google.android.apps.youtube.music-${YTM_VER}-arm64-v8a.apk" -o music-stock.apk
 curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music/com.google.android.apps.youtube.music-${YTM_VER}-arm-v7a.apk" -o music-stock-arm.apk
 if [ -s music-stock.apk ] && unzip -tq music-stock.apk >/dev/null 2>&1; then
-  java -jar cli.jar patch music-stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 --mount -o music-mount.apk
-  java -jar cli.jar patch music-stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 -o "../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-nonroot.apk"
+  run_checked "Music" java -jar cli.jar patch music-stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 --mount -o music-mount.apk
+  run_checked "Music" java -jar cli.jar patch music-stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 -o "../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-nonroot.apk"
   rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
   cp music-mount.apk pkg/base.apk && cp music-stock.apk pkg/stock/base.apk
   printf 'PKG_NAME=com.google.android.apps.youtube.music\nPKG_VER=%s\nMODULE_ARCH=arm64\n' "$YTM_VER" > pkg/config
