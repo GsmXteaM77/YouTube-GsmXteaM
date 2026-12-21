@@ -36,7 +36,7 @@ run_checked() {
   grep -E "Applying [0-9]+ patches" "$log" | tail -1
   rm -f "$log"
 }
-run_checked "YouTube" patch -d "GmsCore support" --mount -o yt-universal.apk
+run_checked "YouTube" patch -d "GmsCore support" -d "Custom branding" --mount -o yt-universal.apk
 cp yt-universal.apk yt-arm64.apk
 # arm64: buang library arsitektur lain
 zip -dq yt-arm64.apk 'lib/armeabi-v7a/*' 'lib/x86/*' 'lib/x86_64/*' || true
@@ -57,8 +57,8 @@ pack yt-universal.apk "" "YouTube-GsmXteaM-${YT_VER}-module-universal.zip"
 curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music/com.google.android.apps.youtube.music-${YTM_VER}-arm64-v8a.apk" -o music-stock.apk
 curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music/com.google.android.apps.youtube.music-${YTM_VER}-arm-v7a.apk" -o music-stock-arm.apk
 if [ -s music-stock.apk ] && unzip -tq music-stock.apk >/dev/null 2>&1; then
-  run_checked "Music" java -jar cli.jar patch music-stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 --mount -o music-mount.apk
-  run_checked "Music" java -jar cli.jar patch music-stock.apk -p patches.mpp --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 -o "../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-nonroot.apk"
+  run_checked "Music" java -jar cli.jar patch music-stock.apk -p patches.mpp -d "Custom branding" --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 --mount -o music-mount.apk
+  run_checked "Music" java -jar cli.jar patch music-stock.apk -p patches.mpp -d "Custom branding" --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 -o "../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-nonroot.apk"
   rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
   cp music-mount.apk pkg/base.apk && cp music-stock.apk pkg/stock/base.apk
   printf 'PKG_NAME=com.google.android.apps.youtube.music\nPKG_VER=%s\nMODULE_ARCH=arm64\n' "$YTM_VER" > pkg/config
