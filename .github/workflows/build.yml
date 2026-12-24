@@ -25,3 +25,31 @@ jobs:
           body: |
             Modul arm64, modul universal, dan APK non-root YouTube oleh GsmXteaM.
             Detail: [CHANGELOG.md](https://github.com/GsmXteaM77/YouTube-GsmXteaM/blob/main/CHANGELOG.md#v21.35.448)
+      - name: Perbarui update.json
+        run: |
+          set -euo pipefail
+          VC="$(date +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin update
+          git worktree add /tmp/update-branch origin/update
+          cd /tmp/update-branch
+          cat > update.json <<JSON
+          {
+            "version": "21.35.448",
+            "versionCode": $VC,
+            "zipUrl": "https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/download/v21.35.448/YouTube-GsmXteaM-21.35.448-module-arm64.zip",
+            "changelog": "https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/main/CHANGELOG.md"
+          }
+          JSON
+          cat > update-music.json <<JSON
+          {
+            "version": "9.50.51",
+            "versionCode": $VC,
+            "zipUrl": "https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/download/v21.35.448/YouTube-Music-GsmXteaM-9.50.51-module-arm64.zip",
+            "changelog": "https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/main/CHANGELOG.md"
+          }
+          JSON
+          git add update.json update-music.json
+          git diff --cached --quiet || git commit -m "update.json versionCode $VC"
+          git push origin HEAD:update
