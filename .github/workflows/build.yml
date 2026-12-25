@@ -44,9 +44,9 @@ jobs:
           JSON
           cat > update-music.json <<JSON
           {
-            "version": "9.50.51",
+            "version": "9.51.51",
             "versionCode": $VC,
-            "zipUrl": "https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/download/v21.35.448/YouTube-Music-GsmXteaM-9.50.51-module-arm64.zip",
+            "zipUrl": "https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/download/v21.35.448/YouTube-Music-GsmXteaM-9.51.51-module-arm64.zip",
             "changelog": "https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/main/CHANGELOG.md"
           }
           JSON
