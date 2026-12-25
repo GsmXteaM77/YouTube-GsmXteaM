@@ -36,7 +36,7 @@ run_checked() {
   grep -E "Applying [0-9]+ patches" "$log" | tail -1
   rm -f "$log"
 }
-run_checked "YouTube" patch -d "GmsCore support" -d "Custom branding" --mount -o yt-universal.apk
+run_checked "YouTube" patch -d "MicroG support" -d "GmsCore support" -d "Custom branding" --mount -o yt-universal.apk
 cp yt-universal.apk yt-arm64.apk
 # arm64: buang library arsitektur lain
 zip -dq yt-arm64.apk 'lib/armeabi-v7a/*' 'lib/x86/*' 'lib/x86_64/*' || true
