@@ -57,7 +57,7 @@ pack yt-universal.apk "" "YouTube-GsmXteaM-${YT_VER}-module-universal.zip"
 curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music/com.google.android.apps.youtube.music-${YTM_VER}-arm64-v8a.apk" -o music-stock.apk
 curl -sL "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music/com.google.android.apps.youtube.music-${YTM_VER}-arm-v7a.apk" -o music-stock-arm.apk
 if [ -s music-stock.apk ] && unzip -tq music-stock.apk >/dev/null 2>&1; then
-  run_checked "Music" java -jar cli.jar patch music-stock.apk -p patches.mpp -d "Custom branding" --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 --mount -o music-mount.apk
+  run_checked "Music" java -jar cli.jar patch music-stock.apk -p patches.mpp -d "Custom branding" --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 -d "MicroG support" -d "GmsCore support" --mount -o music-mount.apk
   run_checked "Music" java -jar cli.jar patch music-stock.apk -p patches.mpp -d "Custom branding" --keystore=ks.keystore --keystore-password=123456789 --keystore-entry-alias=gsmxteam --keystore-entry-password=123456789 -o "../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-nonroot.apk"
   rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
   cp music-mount.apk pkg/base.apk && cp music-stock.apk pkg/stock/base.apk
