@@ -47,7 +47,7 @@ pack() {
   rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
   cp "$1" pkg/base.apk && cp stock.apk pkg/stock/base.apk
   printf 'PKG_NAME=com.google.android.youtube\nPKG_VER=%s\nMODULE_ARCH=%s\n' "$YT_VER" "$2" > pkg/config
-  printf 'id=youtube-gsmxteam\nname=YouTube GsmXteaM\nversion=%s\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update.json\n' "$YT_VER" "$(date +%s)" > pkg/module.prop
+  printf 'id=youtube-gsmxteam\nname=YouTube GsmXteaM\nversion=%s\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update.json\n' "$YT_VER" "${VC:-$(date +%s)}" > pkg/module.prop
   (cd pkg && zip -9 -FSqr "../../$OUT/$3" .)
 }
 pack yt-arm64.apk arm64 "YouTube-GsmXteaM-${YT_VER}-module-arm64.zip"
@@ -62,7 +62,7 @@ if [ -s music-stock.apk ] && unzip -tq music-stock.apk >/dev/null 2>&1; then
   rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
   cp music-mount.apk pkg/base.apk && cp music-stock.apk pkg/stock/base.apk
   printf 'PKG_NAME=com.google.android.apps.youtube.music\nPKG_VER=%s\nMODULE_ARCH=arm64\n' "$YTM_VER" > pkg/config
-  printf 'id=youtube-music-gsmxteam\nname=YouTube Music GsmXteaM\nversion=%s\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube Music module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update-music.json\n' "$YTM_VER" "$(date +%s)" > pkg/module.prop
+  printf 'id=youtube-music-gsmxteam\nname=YouTube Music GsmXteaM\nversion=%s\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube Music module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update-music.json\n' "$YTM_VER" "${VC:-$(date +%s)}" > pkg/module.prop
   (cd pkg && zip -9 -FSqr "../../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-module-arm64.zip" .)
 
   # Music universal: gabung library arm ke hasil patch arm64
@@ -73,7 +73,7 @@ if [ -s music-stock.apk ] && unzip -tq music-stock.apk >/dev/null 2>&1; then
     rm -rf pkg && mkdir -p pkg/stock && cp -r ../module/. pkg/
     cp music-universal.apk pkg/base.apk && cp music-stock.apk pkg/stock/base.apk
     printf 'PKG_NAME=com.google.android.apps.youtube.music\nPKG_VER=%s\nMODULE_ARCH=\n' "$YTM_VER" > pkg/config
-    printf 'id=youtube-music-gsmxteam\nname=YouTube Music GsmXteaM\nversion=%s\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube Music module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update-music.json\n' "$YTM_VER" "$(date +%s)" > pkg/module.prop
+    printf 'id=youtube-music-gsmxteam\nname=YouTube Music GsmXteaM\nversion=%s\nversionCode=%s\nauthor=GsmXteaM\ndescription=YouTube Music module by GsmXteaM\nupdateJson=https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/update/update-music.json\n' "$YTM_VER" "${VC:-$(date +%s)}" > pkg/module.prop
     (cd pkg && zip -9 -FSqr "../../$OUT/YouTube-Music-GsmXteaM-${YTM_VER}-module-universal.zip" .)
   fi
 else
