@@ -28,7 +28,7 @@ jobs:
       - name: Perbarui update.json
         run: |
           set -euo pipefail
-          VC="$(date +%Y%m%d%H%M)"
+          VC="$(date +%s)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin update
