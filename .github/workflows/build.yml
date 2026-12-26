@@ -15,7 +15,7 @@ jobs:
           distribution: temurin
           java-version: '25'
       - name: Build
-        run: bash build.sh
+        run: VC=$(date +%s); echo "VC=$VC" >> "$GITHUB_ENV"; export VC; echo "versionCode module.prop=$VC"; bash build.sh
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
@@ -28,7 +28,7 @@ jobs:
       - name: Perbarui update.json
         run: |
           set -euo pipefail
-          VC="$(date +%s)"
+          : "${VC:?VC belum ditetapkan di step Build}"; echo "versionCode update.json=$VC"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin update
