@@ -1,7 +1,7 @@
 # Changelog
 
-<a id="v21.51.370"></a>
-## [v21.51.370](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/tag/v21.51.370)
+<a id="v21.50.524"></a>
+## [v21.50.524](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/tag/v21.50.524)
 
 Perubahan versi ini:
 
