@@ -14,20 +14,72 @@ PATCH_URL=$(curl -s https://api.github.com/repos/RAMiK4/rlx-patches/releases/lat
 curl -sL "$PATCH_URL" -o patches.mpp
 # stock YouTube versi target: utama dari draft release "source" repo sendiri
 # (cara RAMiK4/yt-morphe), fallback archive.org. Aset stock di draft release
-# harus bernama mengandung versi target, mis. com.google.android.youtube-21.51.370-all.apk;
-# bila ada beberapa varian, yang terbesar (universal) yang dipilih.
+# bisa berupa APK utuh bernama mengandung versi target, mis.
+# com.google.android.youtube-21.51.370-all.apk (bila ada beberapa varian,
+# yang terbesar/universal dipilih), atau potongan bernama stock.part-*
+# (mis. stock.part-00, stock.part-01, ...) yang digabungkan berurutan
+# menjadi APK utuh sebelum dipakai. Hasil gabungan diverifikasi SHA256-nya.
+STOCK_SHA256="${STOCK_SHA256:-e1a6f4324d2ba6cdf60a21c3e0d0892f8eecce79a1549b351a3e1c88b546534e}"
 download_stock() {
   set +x
-  if [ -n "${GH_TOKEN:-${GITHUB_TOKEN:-}}" ] && command -v gh >/dev/null 2>&1; then
-    local asset_id
-    asset_id=$(gh api "repos/GsmXteaM77/YouTube-GsmXteaM/releases?per_page=100" \
-      --jq "[.[] | select(.tag_name == \"source\") | .assets[] | select(.name | contains(\"$YT_VER\")) | select(.name | endswith(\".apk\"))] | sort_by(.size) | last | .id // empty" \
-      2>/dev/null || true)
-    if [ -n "$asset_id" ]; then
-      echo "stock $YT_VER dari draft release source repo sendiri"
-      gh api "repos/GsmXteaM77/YouTube-GsmXteaM/releases/assets/$asset_id" \
-        -H "Accept: application/octet-stream" > stock.apk || true
+  local from_draft=0
+  if [ -n "${GH_TOKEN:-}" ] && command -v gh >/dev/null 2>&1 && command -v jq >/dev/null 2>&1; then
+    local releases_json part_list asset_id
+    releases_json=$(gh api "repos/GsmXteaM77/YouTube-GsmXteaM/releases?per_page=100" 2>/dev/null || true)
+    if [ -n "$releases_json" ]; then
+      # Potongan stock.part-* didahulukan: gabungkan berurutan nama.
+      part_list=$(printf '%s' "$releases_json" | jq -r \
+        '[.[] | select(.tag_name == "source") | .assets[]
+          | select(.name | contains("stock.part-"))]
+         | sort_by(.name)[] | "\(.id) \(.name)"' 2>/dev/null || true)
+      if [ -n "$part_list" ]; then
+        echo "stock $YT_VER dari potongan stock.part-* draft release source, menggabungkan..."
+        rm -f stock.apk.tmp
+        local part_id part_name ok=1
+        while read -r part_id part_name; do
+          [ -n "$part_id" ] || continue
+          echo "  unduh $part_name"
+          if ! gh api "repos/GsmXteaM77/YouTube-GsmXteaM/releases/assets/$part_id" \
+              -H "Accept: application/octet-stream" >> stock.apk.tmp; then
+            ok=0; break
+          fi
+        done <<EOF_PARTS
+$part_list
+EOF_PARTS
+        if [ "$ok" = 1 ] && [ -s stock.apk.tmp ]; then
+          mv stock.apk.tmp stock.apk
+          from_draft=1
+        else
+          rm -f stock.apk.tmp
+          echo "GAGAL: potongan stock.part-* tidak terunduh lengkap"
+        fi
+      else
+        asset_id=$(printf '%s' "$releases_json" | jq -r \
+          "[.[] | select(.tag_name == \"source\") | .assets[]
+            | select(.name | contains(\"$YT_VER\")) | select(.name | endswith(\".apk\"))]
+           | sort_by(.size) | last | .id // empty" 2>/dev/null || true)
+        if [ -n "$asset_id" ]; then
+          echo "stock $YT_VER dari draft release source repo sendiri"
+          if gh api "repos/GsmXteaM77/YouTube-GsmXteaM/releases/assets/$asset_id" \
+              -H "Accept: application/octet-stream" > stock.apk; then
+            from_draft=1
+          fi
+        fi
+      fi
     fi
+  fi
+  # Verifikasi SHA256 stock dari draft release untuk versi target ini.
+  if [ "$from_draft" = 1 ] && [ "$YT_VER" = "21.51.370" ] && [ -s stock.apk ]; then
+    local actual_sha
+    actual_sha=$(sha256sum stock.apk | cut -d' ' -f1)
+    if [ "$actual_sha" != "$STOCK_SHA256" ]; then
+      echo "GAGAL: SHA256 stock $YT_VER tidak cocok"
+      echo "  diharapkan: $STOCK_SHA256"
+      echo "  didapat   : $actual_sha"
+      set -x
+      exit 1
+    fi
+    echo "SHA256 stock $YT_VER cocok: $actual_sha"
   fi
   set -x
   if [ ! -s stock.apk ] || ! unzip -tq stock.apk >/dev/null 2>&1; then
