@@ -6,6 +6,33 @@
 Perubahan versi ini:
 
 - Basis modul YouTube naik 21.50.524 ke 21.51.370, versi tertinggi yang didukung RLX Patches 2.9.8
+- Patch RLX 2.9.8 (basis Morphe Patches 2.9.0-dev.7 + Piko 3.14.0-dev.2), mendukung YouTube 21.40.166–21.51.370 dan YouTube Music 9.40.51–9.51.51:
+  - **YouTube & YouTube Music**
+    - Patch Ignore audio focus
+    - Gabungan switch terkait jadi daftar di Settings
+    - Layar Glass dan liquid glass di Music
+    - Layar settings dan kontrol bersama menggantikan dialog custom
+  - **YouTube**
+    - Patch baru: Glass top bar, Shorts duration, Live stream calendar, Uncensor thumbnails
+    - Glass/liquid glass: indikator refresh, tab miniplayer tersembunyi, snackbar, heatmap saat seeking, dan opsi liquid glass untuk Glass top bar feed Home
+    - Pengaturan glass/liquid glass terpisah untuk tombol player, miniplayer, quick actions, skip, swipe controls, dan heatmap
+    - Penyelarasan fullscreen otomatis menghindari camera cutout
+    - Pilihan Captions diingat per channel, shortcut Open channel di menu video feed
+    - Setting Hide Your videos, ambient colors di panel komentar
+    - Kunci kecepatan 2x gaya Instagram Reels di Shorts, kustomisasi tombol aksi portrait
+    - Shorts tetap jalan di background dan saat layar mati
+    - SponsorBlock: seek ke segmen, tampilkan/batalkan vote, sembunyikan segmen downvote
+    - Voice-over translation Yandex diperluas: bahasa sumber, suara, fallback, ekspor setting, sign in token, dan suara Yandex
+  - **YouTube Music**
+    - Audio settings, Smart downloads pindah ke Downloads
+    - Cloud backup dan sync Smart downloads, dashboard Smart Downloads, integrasi Askmusic AI
+    - Berbagi playback lagu dan koleksi di Jam sessions
+    - Tampilan ulang setting lirik dan sheet kecepatan playback
+    - Crossfade mendukung MicroG stream spoofing dan SABR
+    - Discord Rich Presence menampilkan cover dan album file perangkat
+    - Setting Hide player arrows dan lokasi tombol Spectrogram
+    - Lirik pihak ketiga diperluas: offset per perangkat, parameter lanjutan JSON, opsi kurung vokal latar, pratinjau animasi scroll, reload font custom langsung, perbaikan UI lirik
+    - Translate comments: provider terjemahan dan bahasa yang dikecualikan
 - Stock YouTube diambil dari draft release tersembunyi repo sendiri, tidak lagi tergantung archive.org
 - APK non-root YouTube dibangun sendiri dari stock yang sama dengan modul, disertakan bersama APK non-root YouTube Music
 - MicroG RE diperbarui ke Morphe MicroG 8.0.2, 6 varian sama persis rilis aslinya
