@@ -18,7 +18,7 @@ YouTube built with [RLX Patches](https://github.com/RAMiK4/rlx-patches): all Mor
 | ⚙️ **Recommended settings** | A Premium-like experience from the first start. Your own changes are always kept; *RLX Customizations → Restore RLX default settings* restores them |
 | 🔔 **In-app update check** | New builds are shown in the app: *RLX settings → Updates* |
 
-The changes of each version are listed in the [CHANGELOG](https://github.com/GsmXteaM77/YouTube-GsmXteaM/blob/main/CHANGELOG.md#v21.35.448) and the [releases](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases).
+The changes of each version are listed in the [CHANGELOG](https://github.com/GsmXteaM77/YouTube-GsmXteaM/blob/main/CHANGELOG.md#v21.51.370) and the [releases](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases).
 
 ## 📱 Variants
 

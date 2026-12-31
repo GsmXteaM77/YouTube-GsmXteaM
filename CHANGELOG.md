@@ -1,12 +1,19 @@
 # Changelog
 
+<a id="v21.51.370"></a>
+## [v21.51.370](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/tag/v21.51.370)
+
+Perubahan versi ini:
+
+- Basis modul YouTube naik 21.35.448 ke 21.51.370, versi tertinggi yang didukung RLX Patches 2.9.8
+- Update patch RLX 2.9.1 ke 2.9.8 (basis Morphe Patches 2.9.0-dev.7 + Piko 3.14.0-dev.2): fitur baru Ignore audio focus, Glass top bar, Shorts duration, Live stream calendar, Uncensor thumbnails, liquid glass di Music, dan voice-over translation Yandex diperluas
+
 <a id="v21.35.448"></a>
 ## [v21.35.448](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/tag/v21.35.448)
 
 Perubahan versi ini:
 
 
-- Update patch RLX 2.9.1 ke 2.9.8 (basis Morphe Patches 2.9.0-dev.7 + Piko 3.14.0-dev.2): fitur baru Ignore audio focus, Glass top bar, Shorts duration, Live stream calendar, Uncensor thumbnails, liquid glass di Music, dan voice-over translation Yandex diperluas
 - Update patch RLX 2.9.0 ke 2.9.1 (basis Morphe Patches 2.9.0-dev.1 + Piko 3.13.0): fitur baru Translate comments, setelan mematikan batas thread Litho, gabungan switch terkait jadi daftar, Show upload date, Spectrogram, dan tombol Subscriptions di Music
 - Update patch RLX 2.8.2 ke 2.9.0 (basis Morphe Patches 2.8.0 + Piko 3.13.0): fitur baru Morphe MicroG stream spoofing, Discord Rich Presence animasi, Restore old YouTube font, liquid glass navigation bar, ambient mode watch page, dan Ask Music di Music
 - YouTube Music 9.50.51 ke 9.51.51 modul arm64/universal dan APK non-root
