@@ -1,11 +1,21 @@
 # Changelog
 
+<a id="v21.51.370"></a>
+## [v21.51.370](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/tag/v21.51.370)
+
+Perubahan versi ini:
+
+- Basis modul YouTube naik 21.50.524 ke 21.51.370, versi tertinggi yang didukung RLX Patches 2.9.8
+- Stock YouTube diambil dari draft release tersembunyi repo sendiri, tidak lagi tergantung archive.org
+- APK non-root YouTube dibangun sendiri dari stock yang sama dengan modul, disertakan bersama APK non-root YouTube Music
+- MicroG RE diperbarui ke Morphe MicroG 8.0.2, 6 varian sama persis rilis aslinya
+
 <a id="v21.50.524"></a>
 ## [v21.50.524](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/tag/v21.50.524)
 
 Perubahan versi ini:
 
-- Basis modul YouTube naik 21.35.448 ke 21.51.370, versi tertinggi yang didukung RLX Patches 2.9.8
+- Basis modul YouTube naik 21.35.448 ke 21.50.524, stock tertinggi yang tersedia di archive.org dalam rentang RLX Patches 2.9.8
 - Update patch RLX 2.9.1 ke 2.9.8 (basis Morphe Patches 2.9.0-dev.7 + Piko 3.14.0-dev.2): fitur baru Ignore audio focus, Glass top bar, Shorts duration, Live stream calendar, Uncensor thumbnails, liquid glass di Music, dan voice-over translation Yandex diperluas
 
 <a id="v21.35.448"></a>

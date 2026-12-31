@@ -18,7 +18,7 @@ YouTube built with [RLX Patches](https://github.com/RAMiK4/rlx-patches): all Mor
 | ⚙️ **Recommended settings** | A Premium-like experience from the first start. Your own changes are always kept; *RLX Customizations → Restore RLX default settings* restores them |
 | 🔔 **In-app update check** | New builds are shown in the app: *RLX settings → Updates* |
 
-The changes of each version are listed in the [CHANGELOG](https://github.com/GsmXteaM77/YouTube-GsmXteaM/blob/main/CHANGELOG.md#v21.50.524) and the [releases](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases).
+The changes of each version are listed in the [CHANGELOG](https://github.com/GsmXteaM77/YouTube-GsmXteaM/blob/main/CHANGELOG.md#v21.51.370) and the [releases](https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases).
 
 ## 📱 Variants
 
@@ -26,12 +26,11 @@ The changes of each version are listed in the [CHANGELOG](https://github.com/Gsm
 |---|---|
 | **Module arm64** (`YouTube-GsmXteaM-…-module-arm64.zip`) | KernelSU/Magisk module for arm64 devices |
 | **Module universal** (`YouTube-GsmXteaM-…-module-universal.zip`) | KernelSU/Magisk module for all architectures |
-| **APK non-root Amoled** (`YT_Morphe-…_Amoled.apk`) | Standalone APK, no root needed, pure black theme |
-| **APK non-root Original_BBK** (`YT_Morphe-…_Original_BBK.apk`) | Standalone APK, no root needed, original theme |
+| **APK non-root** (`YouTube-GsmXteaM-…-nonroot.apk`) | Standalone APK built from the same stock as the module, no root needed |
 | **YouTube Music module arm64** (`YouTube-Music-GsmXteaM-…-module-arm64.zip`) | KernelSU/Magisk module for YouTube Music on arm64 devices |
 | **YouTube Music module universal** (`YouTube-Music-GsmXteaM-…-module-universal.zip`) | KernelSU/Magisk module for YouTube Music on all architectures |
 | **YouTube Music APK non-root** (`YouTube-Music-GsmXteaM-…-nonroot.apk`) | Standalone YouTube Music APK, no root needed |
-| **MicroG RE** (6 variants: `microg-….apk`, `-noicon`, `-icon-arm64-v8a`, `-icon-armeabi-v7a`, `-noicon-arm64-v8a`, `-noicon-armeabi-v7a`) | [GmsCore](https://github.com/MorpheApp/MicroG-RE/releases/latest) for non-root login, included in releases exactly as published upstream |
+| **Morphe MicroG 8.0.2** (6 variants: `microg-….apk`, `-noicon`, `-icon-arm64-v8a`, `-icon-armeabi-v7a`, `-noicon-arm64-v8a`, `-noicon-armeabi-v7a`) | [GmsCore](https://github.com/MorpheApp/morphe-microg/releases/latest) for non-root login, included in releases exactly as published upstream |
 
 Theme colors can be changed at any time: *RLX settings → General*.
 
@@ -43,6 +42,6 @@ Theme colors can be changed at any time: *RLX settings → General*.
 | Jav1x, MarcaD, [Sasha](https://github.com/sashade8-ship-it/morphe-patches-yavot) | Voice-over translation patches |
 | [Lavin](https://github.com/lavinhoque33) | Save to device downloader |
 | GsmXteaM | Builds |
-| [MicroG RE](https://github.com/MorpheApp/MicroG-RE/releases/latest) | GmsCore for non-root login (all 6 upstream variants included in releases) |
+| [Morphe MicroG](https://github.com/MorpheApp/morphe-microg/releases/latest) | GmsCore for non-root login (all 6 upstream variants included in releases) |
 
 This project is not affiliated with Google, YouTube or Morphe.
