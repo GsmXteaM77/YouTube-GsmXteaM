@@ -17,12 +17,12 @@ jobs:
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v21.51.370
-          name: YouTube GsmXteaM v21.51.370
+          tag_name: v21.50.524
+          name: YouTube GsmXteaM v21.50.524
           files: out/*
           body: |
             Modul arm64, modul universal, dan APK non-root YouTube oleh GsmXteaM.
-            Detail: [CHANGELOG.md](https://github.com/GsmXteaM77/YouTube-GsmXteaM/blob/main/CHANGELOG.md#v21.51.370)
+            Detail: [CHANGELOG.md](https://github.com/GsmXteaM77/YouTube-GsmXteaM/blob/main/CHANGELOG.md#v21.50.524)
       - name: Perbarui update.json
         run: |
           set -euo pipefail
@@ -34,9 +34,9 @@ jobs:
           cd /tmp/update-branch
           cat > update.json <<JSON
           {
-            "version": "21.51.370",
+            "version": "21.50.524",
             "versionCode": $VC,
-            "zipUrl": "https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/download/v21.51.370/YouTube-GsmXteaM-21.51.370-module-arm64.zip",
+            "zipUrl": "https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/download/v21.50.524/YouTube-GsmXteaM-21.50.524-module-arm64.zip",
             "changelog": "https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/main/CHANGELOG.md"
           }
           JSON
@@ -44,7 +44,7 @@ jobs:
           {
             "version": "9.51.51",
             "versionCode": $VC,
-            "zipUrl": "https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/download/v21.51.370/YouTube-Music-GsmXteaM-9.51.51-module-arm64.zip",
+            "zipUrl": "https://github.com/GsmXteaM77/YouTube-GsmXteaM/releases/download/v21.50.524/YouTube-Music-GsmXteaM-9.51.51-module-arm64.zip",
             "changelog": "https://raw.githubusercontent.com/GsmXteaM77/YouTube-GsmXteaM/main/CHANGELOG.md"
           }
           JSON
